@@ -40,11 +40,11 @@ function playRound(humanChoice, computerChoice) {
 
         humanScore++;
 
-        console.log(`You win! the ${human} beats ${computer}!`);
+        console.log(`You win! ${human} beats ${computer}!`);
     } else {
         computerScore++;
 
-        console.log(`Computer's Win! the ${computer} beats ${human}!`);
+        console.log(`Computer's Win! ${computer} beats ${human}!`);
     }
 
 
