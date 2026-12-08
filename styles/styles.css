@@ -1,0 +1,188 @@
+
+/* ==============================
+   1. VARIABLES Y RESET
+============================== */
+
+:root {
+    --color-background: #111827;
+    --color-surface: #1f2937;
+    --color-primary: #93c5fd;
+    --color-primary-hover: #bfdbfe;
+    --color-text: #f9fafb;
+    --color-muted: #9ca3af;
+
+    --container-width: 700px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+/* ==============================
+   2. CONTENEDOR PRINCIPAL
+============================== */
+
+.game {
+    width: min(100% - 32px, var(--container-width));
+    margin: 0 auto;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+/* ==============================
+   3. TÍTULOS
+============================== */
+
+h1 {
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+}
+
+h2 {
+    margin-bottom: 24px;
+    color: var(--color-primary);
+}
+
+/* ==============================
+   4. BOTONES DE ELECCIÓN
+============================== */
+
+.choices {
+    margin-bottom: 40px;
+}
+
+.choice {
+    padding: 14px 28px;
+    margin: 8px;
+    border: none;
+    border-radius: 10px;
+
+    background-color: var(--color-primary);
+    color: #111827;
+
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.choice:hover {
+    background-color: var(--color-primary-hover);
+}
+.choice:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.choice:focus-visible,
+#reset-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+button {
+    transition: background-color 0.2s ease,
+                opacity 0.2s ease;
+}
+/* ==============================
+   5. MARCADOR
+============================== */
+
+.scoreboard {
+    padding: 24px;
+    margin-bottom: 32px;
+    border-radius: 16px;
+    background-color: var(--color-surface);
+}
+
+.scoreboard p {
+    font-size: 1.2rem;
+    color: var(--color-muted);
+}
+.score-values {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+}
+/* ==============================
+   6. RESULTADOS
+============================== */
+
+.results {
+    min-height: 80px;
+    margin-bottom: 24px;
+}
+
+#round-result {
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+#round-result.win {
+    color: #4ade80;
+}
+
+#round-result.lose {
+    color: #f87171;
+}
+
+#round-result.tie {
+    color: #9ca3af;
+}
+
+#game-result {
+    color: var(--color-primary);
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+/* ==============================
+   7. REINICIAR
+============================== */
+
+#reset-button {
+    padding: 12px 24px;
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+
+    background-color: transparent;
+    color: var(--color-primary);
+
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#reset-button:hover {
+    background-color: var(--color-primary);
+    color: #111827;
+}
+
+
+/* ==============================
+   8. RESPONSIVE
+============================== */
+
+@media (max-width: 480px) {
+    .game {
+        padding: 32px 16px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .choice {
+        margin: 5px;
+        padding: 12px 18px;
+    }
+}

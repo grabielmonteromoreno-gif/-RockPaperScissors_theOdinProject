@@ -1,84 +1,161 @@
 
+/* =====================================
+   1. ESTADO DEL JUEGO
+===================================== */
+
+// Puntuaciones de cada jugador.
 let humanScore = 0;
 let computerScore = 0;
+
+// Indica si la partida ha terminado.
+let gameOver = false;
+
+// Puntuación necesaria para ganar.
+const winningScore = 5;
+
+
+/* =====================================
+   2. SELECCIONAR ELEMENTOS DEL DOM
+===================================== */
+
+// Seleccionamos los tres botones de elección.
+const choiceButtons = document.querySelectorAll(".choice");
+
+// Elementos donde mostraremos las puntuaciones.
+const humanScoreDisplay = document.querySelector("#human-score");
+const computerScoreDisplay = document.querySelector("#computer-score");
+
+// Elementos donde mostraremos los resultados.
+const roundResult = document.querySelector("#round-result");
+const gameResult = document.querySelector("#game-result");
+
+// Botón para reiniciar la partida.
+const resetButton = document.querySelector("#reset-button");
+
+
+/* =====================================
+   3. ELECCIÓN DE LA COMPUTADORA
+===================================== */
+
 function getComputerChoice() {
+    // Opciones disponibles.
     const options = ["rock", "paper", "scissors"];
 
-
+    // Devolvemos una opción aleatoria.
     return options[Math.floor(Math.random() * options.length)];
 }
 
-function getHumanChoice() {
-    let result;
-    do {
-        const message = "write one of the following words: rock, paper, scissors "
-        result = prompt(message, "rock");
 
-
-        if (result === null) return null;
-        result = result.trim().toLowerCase();
-    }
-    while (result === "" || (result !== "rock" && result !== "paper"
-        && result !== "scissors"))
-
-    return result;
-}
+/* =====================================
+   4. EJECUTAR UNA RONDA
+===================================== */
 
 function playRound(humanChoice, computerChoice) {
-    const human = humanChoice.toLowerCase();
-    const computer = computerChoice.toLowerCase();
+    // Eliminamos el estado visual de la ronda anterior.
+    roundResult.classList.remove("win", "lose", "tie");
 
-    console.log("Human:", human);
-    console.log("Computer:", computer);
 
-    if (human === computer) {
+    // Comparamos las elecciones.
+    if (humanChoice === computerChoice) {
 
-        console.log("It's a tie!");
-    } else if ((human === "rock" && computer === "scissors") ||
-        (human === "paper" && computer === "rock") ||
-        (human === "scissors" && computer === "paper")) {
+        roundResult.textContent = "It's a tie!";
+        roundResult.classList.add("tie");
 
+    } else if (
+        (humanChoice === "rock" && computerChoice === "scissors") ||
+        (humanChoice === "paper" && computerChoice === "rock") ||
+        (humanChoice === "scissors" && computerChoice === "paper")
+    ) {
+
+        // Gana el jugador.
         humanScore++;
+        roundResult.textContent =
+            `You win! ${humanChoice} beats ${computerChoice}!`;
+        roundResult.classList.add("win");
 
-        console.log(`You win! ${human} beats ${computer}!`);
     } else {
-        computerScore++;
 
-        console.log(`Computer's Win! ${computer} beats ${human}!`);
+        // Gana la computadora.
+        computerScore++;
+        roundResult.textContent =
+            `Computer wins! ${computerChoice} beats ${humanChoice}!`;
+        roundResult.classList.add("lose");
     }
 
+    // Actualizamos los marcadores en el HTML.
+    humanScoreDisplay.textContent = humanScore;
+    computerScoreDisplay.textContent = computerScore;
 
-}
-function playGame() {
-    humanScore = 0;
-    computerScore = 0;
-    for (let i = 0; i < 5; i++) {
+    // Comprobamos si alguien ha ganado la partida.
+    if (humanScore === winningScore || computerScore === winningScore) {
 
-        console.log(`--- Round ${i + 1} ---`);
+        gameOver = true;
 
-        const humanChoice = getHumanChoice();
-
-        if (humanChoice === null) {
-            console.log("Game cancelled by player");
-            return;
+        // Mostramos el ganador.
+        if (humanScore === winningScore) {
+            gameResult.textContent = "Congratulations! You won the game!";
+        } else {
+            gameResult.textContent = "Computer wins the game!";
         }
+        // Desactivamos los botones al terminar.
+        choiceButtons.forEach(button => {
+            button.disabled = true;
+        });
+    }
+}
 
+
+/* =====================================
+   5. EVENTOS DE LOS BOTONES DE ELECCIÓN
+===================================== */
+
+// Recorremos los tres botones y escuchamos sus clics.
+choiceButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        // Si la partida terminó, no permitimos otra ronda.
+        if (gameOver) return;
+
+        // Obtenemos la elección del jugador desde data-choice.
+        const humanChoice = button.dataset.choice;
+
+        // Obtenemos la elección aleatoria de la computadora.
         const computerChoice = getComputerChoice();
 
-
-
+        // Ejecutamos la ronda.
         playRound(humanChoice, computerChoice);
-    }
+    });
+});
 
-    console.log("Final score:");
-    console.log(`Human: ${humanScore}`);
-    console.log(`Computer: ${computerScore}`);
 
-    if (humanScore === computerScore) {
-        console.log("It's a tie!");
-    } else if (humanScore < computerScore) {
-        console.log("Computer wins the game!");
-    } else {
-        console.log("You win the game!");
-    }
+/* =====================================
+   6. REINICIAR LA PARTIDA
+===================================== */
+
+function resetGame() {
+
+    // Reiniciamos las puntuaciones.
+    humanScore = 0;
+    computerScore = 0;
+
+    // Permitimos comenzar una nueva partida.
+    gameOver = false;
+    // Reactivamos los botones al reiniciar.
+    choiceButtons.forEach(button => {
+        button.disabled = false;
+    });
+    // Actualizamos los marcadores.
+    humanScoreDisplay.textContent = humanScore;
+    computerScoreDisplay.textContent = computerScore;
+
+    // Restauramos los mensajes iniciales.
+    roundResult.textContent = "Choose your move to start!";
+    gameResult.textContent = "";
+    //Eliminar el color anterior al reiniciar:
+    roundResult.classList.remove("win", "lose", "tie");
+
 }
+
+// Escuchamos el clic del botón de reinicio.
+resetButton.addEventListener("click", resetGame);
